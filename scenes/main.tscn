@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dy8nfqhvvw6sm"]
+
+[ext_resource type="PackedScene" uid="uid://7048xvl2a2e2" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bj208pepfydt0" path="res://scenes/enemy.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cyc3c0g412wwq" path="res://scenes/place_holder_decor.tscn" id="3_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwcdd"]
+size = Vector2(1176, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyy8x"]
+size = Vector2(8, 680)
+
+[node name="Main" type="Node2D" unique_id=19444830]
+y_sort_enabled = true
+
+[node name="Player barrier" type="StaticBody2D" parent="." unique_id=472670505]
+
+[node name="Top" type="CollisionShape2D" parent="Player barrier" unique_id=1177715895]
+position = Vector2(572, -12)
+shape = SubResource("RectangleShape2D_vwcdd")
+
+[node name="Bottom" type="CollisionShape2D" parent="Player barrier" unique_id=910908840]
+position = Vector2(576, 660)
+shape = SubResource("RectangleShape2D_vwcdd")
+
+[node name="Left" type="CollisionShape2D" parent="Player barrier" unique_id=1785132752]
+position = Vector2(-12, 324)
+shape = SubResource("RectangleShape2D_pyy8x")
+
+[node name="Right" type="CollisionShape2D" parent="Player barrier" unique_id=1067883259]
+position = Vector2(1164, 324)
+shape = SubResource("RectangleShape2D_pyy8x")
+
+[node name="Place Holder Decor" parent="." unique_id=1765178810 instance=ExtResource("3_sugp2")]
+position = Vector2(312, 552)
+
+[node name="Place Holder Decor2" parent="." unique_id=480882682 instance=ExtResource("3_sugp2")]
+position = Vector2(352, 568)
+
+[node name="Place Holder Decor3" parent="." unique_id=1337877915 instance=ExtResource("3_sugp2")]
+position = Vector2(288, 584)
+
+[node name="Place Holder Decor4" parent="." unique_id=1789470579 instance=ExtResource("3_sugp2")]
+position = Vector2(808, 184)
+
+[node name="Place Holder Decor5" parent="." unique_id=637801911 instance=ExtResource("3_sugp2")]
+position = Vector2(712, 456)
+
+[node name="Place Holder Decor6" parent="." unique_id=1678741046 instance=ExtResource("3_sugp2")]
+position = Vector2(976, 344)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=958127724]
+layer = -100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1087831001]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 1184.0
+offset_bottom = 704.0
+color = Color(0.8776157, 0.8776158, 0.8776157, 1)
+
+[node name="Player" parent="." unique_id=782141546 instance=ExtResource("1_o5qli")]
+unique_name_in_owner = true
+z_as_relative = false
+position = Vector2(501, 280)
+speed = 900.0
+
+[node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
+position = Vector2(80, 312)
+
+[node name="Enemy2" parent="." unique_id=80104526 instance=ExtResource("2_0wfyh")]
+position = Vector2(520, 376)
+
+[node name="Enemy3" parent="." unique_id=2022050905 instance=ExtResource("2_0wfyh")]
+position = Vector2(608, 152)
+
+[node name="Enemy4" parent="." unique_id=1418019124 instance=ExtResource("2_0wfyh")]
+position = Vector2(872, 512)
+
+[node name="Enemy5" parent="." unique_id=255141761 instance=ExtResource("2_0wfyh")]
+position = Vector2(864, 296)

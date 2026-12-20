@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://7048xvl2a2e2"]
+
+[ext_resource type="Script" uid="uid://bb8kj76iys2qk" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
+radius = 19.026299
+
+[node name="Player" type="CharacterBody2D" unique_id=1828854462]
+script = ExtResource("1_3vyb7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=170827293]
+offset_left = -20.0
+offset_top = -66.0
+offset_right = 20.0
+color = Color(0.13277441, 0.49085504, 0.7115273, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1530912912]
+position = Vector2(0, -19)
+shape = SubResource("CircleShape2D_7p1mj")

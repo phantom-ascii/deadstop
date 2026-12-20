@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cyc3c0g412wwq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrb8p"]
+size = Vector2(32, 32)
+
+[node name="Place Holder Decor" type="StaticBody2D" unique_id=1765178810]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2104482277]
+offset_left = -24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -24.0
+color = Color(0.1943556, 0.5386278, 0.27846566, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=549639923]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+color = Color(0.36983576, 0.11126176, 4.813075e-08, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481503855]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_rrb8p")
