@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dpij444wpu64u"]
+
+[ext_resource type="Script" uid="uid://85mtcse0f3fg" path="res://scripts/gun.gd" id="1_x77fm"]
+[ext_resource type="PackedScene" uid="uid://d1v0btytgkrwl" path="res://scenes/bullet.tscn" id="2_og67c"]
+
+[node name="Gun" type="Node2D" unique_id=851479743]
+script = ExtResource("1_x77fm")
+bullet_scene = ExtResource("2_og67c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=829938435]
+offset_left = 24.0
+offset_top = -8.0
+offset_right = 56.0
+offset_bottom = 8.0
+color = Color(0.556953, 0.556953, 0.556953, 1)
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1801896691]
+unique_name_in_owner = true
+position = Vector2(56, -8)
+
+[node name="fire_cooldown" type="Timer" parent="." unique_id=961512124]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true

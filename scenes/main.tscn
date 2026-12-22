@@ -34,21 +34,6 @@ shape = SubResource("RectangleShape2D_pyy8x")
 [node name="Place Holder Decor" parent="." unique_id=1765178810 instance=ExtResource("3_sugp2")]
 position = Vector2(312, 552)
 
-[node name="Place Holder Decor2" parent="." unique_id=480882682 instance=ExtResource("3_sugp2")]
-position = Vector2(352, 568)
-
-[node name="Place Holder Decor3" parent="." unique_id=1337877915 instance=ExtResource("3_sugp2")]
-position = Vector2(288, 584)
-
-[node name="Place Holder Decor4" parent="." unique_id=1789470579 instance=ExtResource("3_sugp2")]
-position = Vector2(808, 184)
-
-[node name="Place Holder Decor5" parent="." unique_id=637801911 instance=ExtResource("3_sugp2")]
-position = Vector2(712, 456)
-
-[node name="Place Holder Decor6" parent="." unique_id=1678741046 instance=ExtResource("3_sugp2")]
-position = Vector2(976, 344)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=958127724]
 layer = -100
 
@@ -68,14 +53,11 @@ speed = 900.0
 [node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
 position = Vector2(80, 312)
 
-[node name="Enemy2" parent="." unique_id=80104526 instance=ExtResource("2_0wfyh")]
-position = Vector2(520, 376)
+[node name="Enemy2" parent="." unique_id=2118853694 instance=ExtResource("2_0wfyh")]
+position = Vector2(576, 456)
 
-[node name="Enemy3" parent="." unique_id=2022050905 instance=ExtResource("2_0wfyh")]
-position = Vector2(608, 152)
+[node name="Enemy3" parent="." unique_id=1169962411 instance=ExtResource("2_0wfyh")]
+position = Vector2(872, 184)
 
-[node name="Enemy4" parent="." unique_id=1418019124 instance=ExtResource("2_0wfyh")]
-position = Vector2(872, 512)
-
-[node name="Enemy5" parent="." unique_id=255141761 instance=ExtResource("2_0wfyh")]
-position = Vector2(864, 296)
+[node name="Enemy4" parent="." unique_id=637736179 instance=ExtResource("2_0wfyh")]
+position = Vector2(992, 432)

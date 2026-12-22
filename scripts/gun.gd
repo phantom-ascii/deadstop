@@ -1,0 +1,21 @@
+extends Node2D
+
+@export var bullet_scene: PackedScene
+@onready var muzzle: Marker2D = %Muzzle
+@onready var fire_cooldown = %fire_cooldown
+
+func _process(delta: float) -> void:
+	look_at(get_global_mouse_position())
+	if Input.is_action_pressed("shoot") and fire_cooldown.is_stopped():
+		shoot()
+
+func shoot() -> void:
+	if bullet_scene == null:
+		return
+	
+	var bullet = bullet_scene.instantiate() as Node2D
+	bullet.global_position = muzzle.global_position
+	bullet.global_rotation = muzzle.global_rotation
+	get_tree().current_scene.add_child(bullet)
+	
+	fire_cooldown.start()
