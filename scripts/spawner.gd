@@ -23,4 +23,3 @@ func spawn() -> void:
 	enemy.global_position = randomly_chosen_marker.global_position
 	enemy_cooldown.start()
 	get_tree().current_scene.add_child(enemy)
-	print("spawn?")

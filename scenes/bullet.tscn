@@ -17,3 +17,8 @@ color = Color(0.63146555, 0.27021533, 1.92523e-07, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082126851]
 position = Vector2(8, 0)
 shape = SubResource("RectangleShape2D_mkf8s")
+
+[node name="Suicide Timer" type="Timer" parent="." unique_id=1238509677]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true

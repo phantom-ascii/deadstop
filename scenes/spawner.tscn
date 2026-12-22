@@ -9,35 +9,39 @@ enemy_scene = ExtResource("2_ik2nu")
 
 [node name="marker_1" type="Marker2D" parent="." unique_id=502703490]
 unique_name_in_owner = true
+position = Vector2(-24, -16)
 
 [node name="marker_2" type="Marker2D" parent="." unique_id=327011864]
 unique_name_in_owner = true
-position = Vector2(541, 645)
+position = Vector2(512, 672)
 
 [node name="marker_3" type="Marker2D" parent="." unique_id=805992470]
 unique_name_in_owner = true
-position = Vector2(1150, 340)
+position = Vector2(1176, 344)
 
 [node name="marker_4" type="Marker2D" parent="." unique_id=175175968]
 unique_name_in_owner = true
-position = Vector2(3, 364)
+position = Vector2(-24, 360)
 
 [node name="marker_5" type="Marker2D" parent="." unique_id=1017918083]
 unique_name_in_owner = true
-position = Vector2(512, 0)
+position = Vector2(512, -40)
 
 [node name="marker_6" type="Marker2D" parent="." unique_id=407452472]
 unique_name_in_owner = true
-position = Vector2(1150, 646)
+position = Vector2(1176, 656)
 
 [node name="marker_7" type="Marker2D" parent="." unique_id=1505107582]
 unique_name_in_owner = true
-position = Vector2(1, 647)
+position = Vector2(-16, 672)
 
 [node name="marker_8" type="Marker2D" parent="." unique_id=330232827]
 unique_name_in_owner = true
-position = Vector2(1153, -3)
+position = Vector2(1184, -32)
 
 [node name="enemy_cooldown" type="Timer" parent="." unique_id=2109974730]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="center" type="Marker2D" parent="." unique_id=447710318]
+position = Vector2(512, 344)
