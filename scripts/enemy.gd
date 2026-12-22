@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Enemy
 
 @export var speed: float = 200
-@onready var player = %Player
+@onready var player = $/root/Main/Player
 
 func _physics_process(delta: float) -> void:
 	var player_position: Vector2 = player.global_position

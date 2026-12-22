@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c7or7ovq2kcsd" path="res://scripts/enemy.gd" id="1_7p1mj"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mkf8s"]
-size = Vector2(34, 34)
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
+radius = 16.03122
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
-radius = 16.27882
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(34, 34)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1895834701]
 script = ExtResource("1_7p1mj")
@@ -19,11 +19,11 @@ offset_bottom = 16.0
 color = Color(0.9198868, 0.2770494, 0.19429556, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144496656]
-shape = SubResource("RectangleShape2D_mkf8s")
+shape = SubResource("CircleShape2D_jyhfs")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1723879133]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1500949932]
-shape = SubResource("CircleShape2D_g2els")
+shape = SubResource("RectangleShape2D_tbgi4")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

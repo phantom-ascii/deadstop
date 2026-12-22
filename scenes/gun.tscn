@@ -16,7 +16,7 @@ color = Color(0.556953, 0.556953, 0.556953, 1)
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1801896691]
 unique_name_in_owner = true
-position = Vector2(56, -8)
+position = Vector2(48, 0)
 
 [node name="fire_cooldown" type="Timer" parent="." unique_id=961512124]
 unique_name_in_owner = true
