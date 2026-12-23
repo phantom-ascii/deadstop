@@ -28,10 +28,20 @@ offset_bottom = 88.0
 theme_override_font_sizes/font_size = 45
 text = "60.00"
 
+[node name="Lives Label" type="Label" parent="CanvasLayer" unique_id=328808318]
+unique_name_in_owner = true
+modulate = Color(0.2231029, 0.2231029, 0.22310287, 1)
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 48.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 30
+text = "x0"
+
 [node name="Player" parent="." unique_id=782141546 instance=ExtResource("1_o5qli")]
 unique_name_in_owner = true
 z_as_relative = false
-position = Vector2(501, 280)
+position = Vector2(576, 320)
 speed = 900.0
 
 [node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
