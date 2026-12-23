@@ -12,6 +12,8 @@ radius = 24.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1828854462]
 script = ExtResource("1_3vyb7")
+max_slow_points = 10.0
+slow_points = 5.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=170827293]
 offset_left = -24.0
@@ -41,6 +43,12 @@ autostart = true
 [node name="Spawner" parent="." unique_id=1113708442 instance=ExtResource("3_qhqgy")]
 position = Vector2(-512, -344)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2123467953]
+[node name="player_camera" type="Camera2D" parent="." unique_id=2123467953]
+unique_name_in_owner = true
+
+[node name="slow_cooldown_per_secs" type="Timer" parent="." unique_id=321966332]
+unique_name_in_owner = true
+one_shot = true
+autostart = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

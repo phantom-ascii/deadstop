@@ -7,7 +7,64 @@
 [node name="Main" type="Node2D" unique_id=19444830]
 y_sort_enabled = true
 
-[node name="Place Holder Decor" parent="." unique_id=1765178810 instance=ExtResource("3_sugp2")]
+[node name="Player" parent="." unique_id=782141546 instance=ExtResource("1_o5qli")]
+unique_name_in_owner = true
+z_as_relative = false
+position = Vector2(576, 320)
+speed = 900.0
+
+[node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
+position = Vector2(72, 192)
+
+[node name="decor" type="Node2D" parent="." unique_id=1178409501]
+y_sort_enabled = true
+
+[node name="Place Holder Decor2" parent="decor" unique_id=1765178810 instance=ExtResource("3_sugp2")]
+position = Vector2(464, 464)
+
+[node name="Place Holder Decor3" parent="decor" unique_id=387082299 instance=ExtResource("3_sugp2")]
+position = Vector2(1336, 168)
+
+[node name="Place Holder Decor4" parent="decor" unique_id=1652096437 instance=ExtResource("3_sugp2")]
+position = Vector2(528, -40)
+
+[node name="Place Holder Decor5" parent="decor" unique_id=1620897148 instance=ExtResource("3_sugp2")]
+position = Vector2(-256, 72)
+
+[node name="Place Holder Decor6" parent="decor" unique_id=435430503 instance=ExtResource("3_sugp2")]
+position = Vector2(-288, 792)
+
+[node name="Place Holder Decor7" parent="decor" unique_id=1162703491 instance=ExtResource("3_sugp2")]
+position = Vector2(624, -40)
+
+[node name="Place Holder Decor8" parent="decor" unique_id=1225058918 instance=ExtResource("3_sugp2")]
+position = Vector2(656, 40)
+
+[node name="Place Holder Decor9" parent="decor" unique_id=1915349352 instance=ExtResource("3_sugp2")]
+position = Vector2(1312, 672)
+
+[node name="Place Holder Decor10" parent="decor" unique_id=1083714244 instance=ExtResource("3_sugp2")]
+position = Vector2(1152, 760)
+
+[node name="Place Holder Decor11" parent="decor" unique_id=1731500284 instance=ExtResource("3_sugp2")]
+position = Vector2(1232, 840)
+
+[node name="Place Holder Decor12" parent="decor" unique_id=339068811 instance=ExtResource("3_sugp2")]
+position = Vector2(424, 960)
+
+[node name="Place Holder Decor13" parent="decor" unique_id=1561961950 instance=ExtResource("3_sugp2")]
+position = Vector2(488, 992)
+
+[node name="Place Holder Decor14" parent="decor" unique_id=403349951 instance=ExtResource("3_sugp2")]
+position = Vector2(1248, -64)
+
+[node name="Place Holder Decor15" parent="decor" unique_id=150914461 instance=ExtResource("3_sugp2")]
+position = Vector2(-552, 336)
+
+[node name="Place Holder Decor16" parent="decor" unique_id=1665017692 instance=ExtResource("3_sugp2")]
+position = Vector2(-328, 432)
+
+[node name="Place Holder Decor" parent="decor" unique_id=1152931267 instance=ExtResource("3_sugp2")]
 position = Vector2(312, 552)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=958127724]
@@ -38,11 +95,13 @@ offset_bottom = 90.0
 theme_override_font_sizes/font_size = 30
 text = "x0"
 
-[node name="Player" parent="." unique_id=782141546 instance=ExtResource("1_o5qli")]
+[node name="Slow Down Label" type="Label" parent="CanvasLayer" unique_id=1595942055]
 unique_name_in_owner = true
-z_as_relative = false
-position = Vector2(576, 320)
-speed = 900.0
-
-[node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
-position = Vector2(72, 192)
+modulate = Color(0, 0, 0, 1)
+offset_left = 736.0
+offset_top = 608.0
+offset_right = 1145.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 22
+text = "0 Seconds Left"
+horizontal_alignment = 2

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cyc3c0g412wwq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrb8p"]
-size = Vector2(32, 32)
+[sub_resource type="CircleShape2D" id="CircleShape2D_sugp2"]
+radius = 16.0
 
 [node name="Place Holder Decor" type="StaticBody2D" unique_id=1765178810]
 
@@ -20,4 +20,4 @@ color = Color(0.36983576, 0.11126176, 4.813075e-08, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481503855]
 position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_rrb8p")
+shape = SubResource("CircleShape2D_sugp2")

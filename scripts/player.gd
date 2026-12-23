@@ -1,20 +1,36 @@
 extends CharacterBody2D
 class_name Player
 
+
+
+@onready var player_camera: Camera2D = %player_camera
+@export var zoom_speed := 5
+@export var slow_zoomed_camera := Vector2(1.2, 1.2)
+
+#for the slowdown function thing
+@onready var slow_label: Label = %"Slow Down Label"
+@onready var per_sec: Timer = %slow_cooldown_per_secs
+@export var max_slow_points := 3.0
+@export var slow_points: float = 0.0
+@export var _slow_tick_accum: float = 0.0
+@export var slowness_regen: float = 0.8
+
 @export var lives: float = 3
 @onready var lives_label: Label = %"Lives Label"
 
+#timer
 @export var main_timer: float = 60.00
-@onready var timer_sub: Timer = %hundreth_main_timer
+@onready var timer_sub: Timer = %hundreth_main_timer #not rly a hundreth but i cba changing the name icl.. sry
 @onready var timer_left_label: Label =  %"Time Left Label"
 
+#movement
 @export var speed: float = 200
 @export var accelaration: float = 900
 @export var decelaration: float = 900
 
 func _physics_process(delta: float) -> void:
 	var direction = Input.get_vector("left", "right", "up", "down")
-	var target_position: Vector2 = direction * speed
+	var target_position: Vector2 = direction * speed #for the sliding movement effect
 	
 	if direction == Vector2.ZERO:
 		velocity = velocity.move_toward(Vector2.ZERO, decelaration * delta)
@@ -23,8 +39,38 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	lives_label.text = "X" + String.num(lives, 0)
+	
+	
+	#slow down code
+	var scale := maxf(Engine.time_scale, 0.0001)
+	var real_delta := delta / scale
+	var slow_input := Input.is_action_pressed("slow_down")
+	
+	slow_label.text = "Slow Down" + " Seconds Left: " + String.num(slow_points, 0)
+	
+	
+	if slow_input == true and slow_points > 0:
+		
+		player_camera.zoom = lerp(player_camera.zoom, slow_zoomed_camera, zoom_speed * real_delta)
+		Engine.time_scale = 0.5
+		_slow_tick_accum += real_delta
+		
+		if _slow_tick_accum >= 1:
+			_slow_tick_accum -= 1
+			slow_points = maxf(0, slow_points - 1)
+		
+	else:
+		Engine.time_scale = 1
+		_slow_tick_accum += real_delta
+		player_camera.zoom = lerp(player_camera.zoom, Vector2(1, 1), zoom_speed * real_delta)
+		
+		if _slow_tick_accum >= 1.0:
+			_slow_tick_accum -= 1.0
+			slow_points = minf(max_slow_points, slow_points + slowness_regen)
+
 
 func _process(delta: float) -> void:
+	#the timer that counts down(timer sub is the subtracting timer ie 0.1seconds)
 	if timer_sub.is_stopped() and main_timer > 0:
 		main_timer -= 0.1
 		timer_sub.start()
