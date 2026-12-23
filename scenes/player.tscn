@@ -12,8 +12,6 @@ radius = 24.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1828854462]
 script = ExtResource("1_3vyb7")
-max_slow_points = 10.0
-slow_points = 5.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=170827293]
 offset_left = -24.0

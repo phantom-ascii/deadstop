@@ -5,6 +5,8 @@ class_name Enemy
 @onready var player = $/root/Main/Player
 
 func _physics_process(delta: float) -> void:
+	if Global._is_game_over :
+		return
 	var player_position: Vector2 = player.global_position
 	position = position.move_toward(player_position, delta * speed)
 	move_and_slide()

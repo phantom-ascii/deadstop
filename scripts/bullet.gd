@@ -9,6 +9,9 @@ func _ready() -> void:
 	suicide_timer.start(death_date)
 
 func _physics_process(delta: float) -> void:
+	if Global._is_game_over :
+		return
+	
 	position += transform.x * speed * delta
 	
 	if suicide_timer.is_stopped():

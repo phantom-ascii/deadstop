@@ -13,6 +13,9 @@ extends Node2D
 @export var enemy_scene: PackedScene
 
 func _physics_process(delta: float) -> void:
+	if Global._is_game_over :
+		return
+	
 	if enemy_cooldown.is_stopped():
 		spawn()
 	

@@ -4,7 +4,7 @@ class_name Player
 
 
 @onready var player_camera: Camera2D = %player_camera
-@export var zoom_speed := 5
+@export var zoom_speed := 5.0
 @export var slow_zoomed_camera := Vector2(1.2, 1.2)
 
 #for the slowdown function thing
@@ -28,7 +28,12 @@ class_name Player
 @export var accelaration: float = 900
 @export var decelaration: float = 900
 
+var _was_slowing: bool = false
+
 func _physics_process(delta: float) -> void:
+	if Global._is_game_over :
+		return
+
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var target_position: Vector2 = direction * speed #for the sliding movement effect
 	
@@ -44,25 +49,27 @@ func _physics_process(delta: float) -> void:
 	#slow down code
 	var scale := maxf(Engine.time_scale, 0.0001)
 	var real_delta := delta / scale
-	var slow_input := Input.is_action_pressed("slow_down")
+	var slow_input := Input.is_action_pressed("slow_down") and slow_points > 0.0
+
+	if slow_input != _was_slowing:
+		_slow_tick_accum = 0.0
+		_was_slowing = slow_input
 	
 	slow_label.text = "Slow Down" + " Seconds Left: " + String.num(slow_points, 0)
+	var zoom_t := 1.0 - exp(-zoom_speed * real_delta)
 	
-	
-	if slow_input == true and slow_points > 0:
-		
-		player_camera.zoom = lerp(player_camera.zoom, slow_zoomed_camera, zoom_speed * real_delta)
+	if slow_input:
+		player_camera.zoom = player_camera.zoom.lerp(slow_zoomed_camera, zoom_t)
 		Engine.time_scale = 0.5
 		_slow_tick_accum += real_delta
 		
-		if _slow_tick_accum >= 1:
-			_slow_tick_accum -= 1
-			slow_points = maxf(0, slow_points - 1)
-		
+		if _slow_tick_accum >= 1.0:
+			_slow_tick_accum -= 1.0
+			slow_points = maxf(0.0, slow_points - 1.0)
 	else:
-		Engine.time_scale = 1
+		Engine.time_scale = 1.0
 		_slow_tick_accum += real_delta
-		player_camera.zoom = lerp(player_camera.zoom, Vector2(1, 1), zoom_speed * real_delta)
+		player_camera.zoom = player_camera.zoom.lerp(Vector2(1, 1), zoom_t)
 		
 		if _slow_tick_accum >= 1.0:
 			_slow_tick_accum -= 1.0
@@ -70,24 +77,33 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	#the timer that counts down(timer sub is the subtracting timer ie 0.1seconds)
-	if timer_sub.is_stopped() and main_timer > 0:
-		main_timer -= 0.1
-		timer_sub.start()
-	if main_timer < 0:
-		main_timer = 0
-	
-	if main_timer == 0:
-		game_over()
+	if Global._is_game_over :
+		return
+
+	var scale := maxf(Engine.time_scale, 0.0001)
+	var real_delta := delta / scale
+
+	main_timer = maxf(0.0, main_timer - real_delta)
 	timer_left_label.text = String.num(main_timer, 1)
-	
+
+	if main_timer <= 0.0:
+		game_over()
+
 
 func game_over():
+	if Global._is_game_over :
+		return
+	Global._is_game_over = true
+	Engine.time_scale = 1.0
+	player_camera.zoom = Vector2(1, 1)
+	set_physics_process(false)
 	return
 
 func life_restart():
 	lives -= 1
 	get_tree().call_group("enemies", "queue_free")
+	if lives <= 0:
+		game_over()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Enemy:
