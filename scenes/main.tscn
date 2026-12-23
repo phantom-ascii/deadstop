@@ -7,6 +7,60 @@
 [node name="Main" type="Node2D" unique_id=19444830]
 y_sort_enabled = true
 
+[node name="Background" type="CanvasLayer" parent="." unique_id=357297112]
+layer = -20
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1087831001]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 1184.0
+offset_bottom = 704.0
+color = Color(0.8776157, 0.8776158, 0.8776157, 1)
+
+[node name="Foreground" type="CanvasLayer" parent="." unique_id=958127724]
+unique_name_in_owner = true
+layer = 5
+
+[node name="Time Left Label" type="Label" parent="Foreground" unique_id=411491959]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+offset_left = 4.0
+offset_right = 156.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 45
+text = "60.00"
+
+[node name="Lives Label" type="Label" parent="Foreground" unique_id=328808318]
+unique_name_in_owner = true
+modulate = Color(0.2231029, 0.2231029, 0.22310287, 1)
+offset_left = 5.0
+offset_top = 75.0
+offset_right = 45.0
+offset_bottom = 117.0
+theme_override_font_sizes/font_size = 30
+text = "x0"
+
+[node name="Slow Down Label" type="Label" parent="Foreground" unique_id=1595942055]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+offset_left = 736.0
+offset_top = 608.0
+offset_right = 1145.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 22
+text = "0 Seconds Left"
+horizontal_alignment = 2
+
+[node name="Foreground_Kills" type="Label" parent="Foreground" unique_id=308589525]
+unique_name_in_owner = true
+offset_left = 6.0
+offset_top = 53.0
+offset_right = 80.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.21230483, 0.21230483, 0.21230483, 1)
+theme_override_font_sizes/font_size = 24
+text = "0 Kills."
+
 [node name="Player" parent="." unique_id=782141546 instance=ExtResource("1_o5qli")]
 unique_name_in_owner = true
 z_as_relative = false
@@ -67,41 +121,58 @@ position = Vector2(-328, 432)
 [node name="Place Holder Decor" parent="decor" unique_id=1152931267 instance=ExtResource("3_sugp2")]
 position = Vector2(312, 552)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=958127724]
-layer = -100
+[node name="game_over_canvas" type="CanvasLayer" parent="." unique_id=15063302]
+unique_name_in_owner = true
+layer = 10
+visible = false
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1087831001]
+[node name="Control" type="Control" parent="game_over_canvas" unique_id=1637036791]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="game_over_canvas/Control" unique_id=321498652]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.003864826, 0.0038648276, 0.0038648264, 0.251)
+
+[node name="Title" type="Label" parent="game_over_canvas" unique_id=1123575483]
 offset_left = -8.0
-offset_top = -8.0
-offset_right = 1184.0
-offset_bottom = 704.0
-color = Color(0.8776157, 0.8776158, 0.8776157, 1)
+offset_top = 136.0
+offset_right = 1144.0
+offset_bottom = 273.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER!"
+horizontal_alignment = 1
 
-[node name="Time Left Label" type="Label" parent="CanvasLayer" unique_id=411491959]
+[node name="game_over_stats" type="Label" parent="game_over_canvas" unique_id=1954513297]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
-offset_right = 152.0
-offset_bottom = 88.0
-theme_override_font_sizes/font_size = 45
-text = "60.00"
-
-[node name="Lives Label" type="Label" parent="CanvasLayer" unique_id=328808318]
-unique_name_in_owner = true
-modulate = Color(0.2231029, 0.2231029, 0.22310287, 1)
-offset_left = 8.0
-offset_top = 48.0
-offset_right = 48.0
-offset_bottom = 90.0
+offset_top = 328.0
+offset_right = 1152.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(0.24115604, 0.24115604, 0.24115604, 1)
 theme_override_font_sizes/font_size = 30
-text = "x0"
+text = "10 kills"
+horizontal_alignment = 1
 
-[node name="Slow Down Label" type="Label" parent="CanvasLayer" unique_id=1595942055]
+[node name="restart_game_over_button" type="Button" parent="game_over_canvas" unique_id=1361688508]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
-offset_left = 736.0
-offset_top = 608.0
-offset_right = 1145.0
-offset_bottom = 639.0
-theme_override_font_sizes/font_size = 22
-text = "0 Seconds Left"
-horizontal_alignment = 2
+offset_left = 264.0
+offset_top = 400.0
+offset_right = 896.0
+offset_bottom = 448.0
+text = "Try Again?"
+
+[node name="mainmenu_game_over_button" type="Button" parent="game_over_canvas" unique_id=1056724915]
+unique_name_in_owner = true
+offset_left = 264.0
+offset_top = 464.0
+offset_right = 896.0
+offset_bottom = 512.0
+text = "Quit To Main Menu"
+
+[connection signal="pressed" from="game_over_canvas/restart_game_over_button" to="Player" method="_on_restart_game_over_button_pressed"]
+[connection signal="pressed" from="game_over_canvas/mainmenu_game_over_button" to="Player" method="_on_mainmenu_game_over_button_pressed"]
