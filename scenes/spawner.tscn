@@ -41,7 +41,6 @@ position = Vector2(1184, -32)
 
 [node name="enemy_cooldown" type="Timer" parent="." unique_id=2109974730]
 unique_name_in_owner = true
-wait_time = 0.5
 one_shot = true
 
 [node name="center" type="Marker2D" parent="." unique_id=447710318]

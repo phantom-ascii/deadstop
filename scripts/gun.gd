@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 	if Global._is_game_over :
 		return
 	look_at(get_global_mouse_position())
-	if Input.is_action_pressed("shoot") and fire_cooldown.is_stopped():
+	if Input.is_action_just_pressed("shoot") and fire_cooldown.is_stopped():
 		shoot()
 
 func shoot() -> void:

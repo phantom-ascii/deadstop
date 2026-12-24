@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
+@onready var total_kills_label_main_menu: Label =  %main_menu_total_kills
 
 @onready var player_camera: Camera2D = %player_camera
 @export var zoom_speed := 5.0
@@ -143,6 +144,7 @@ func restart():
 	main_menu_canvas.visible = false
 
 func main_menu():
+	total_kills_label_main_menu.text = "Total Kills: " + String.num(Global.total_kills, 0)
 	Global._is_game_over = true
 	main_menu_canvas.visible = true
 	foreground.visible = false 

@@ -8,6 +8,9 @@
 [node name="Main" type="Node2D" unique_id=19444830]
 y_sort_enabled = true
 
+[node name="GL" type="Node2D" parent="." unique_id=651242853]
+script = ExtResource("4_jyhfs")
+
 [node name="Background" type="CanvasLayer" parent="." unique_id=357297112]
 layer = -20
 
@@ -75,7 +78,14 @@ text = "Pause"
 unique_name_in_owner = true
 z_as_relative = false
 position = Vector2(576, 320)
+zoom_speed = null
+slow_zoomed_camera = null
+slow_points = null
+_slow_tick_accum = null
+main_timer = null
 speed = 900.0
+accelaration = null
+decelaration = null
 
 [node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
 position = Vector2(72, 192)
@@ -190,7 +200,7 @@ layer = 15
 
 [node name="ColorRect" type="ColorRect" parent="main_menu" unique_id=710382772]
 offset_right = 510.0
-offset_bottom = 641.0
+offset_bottom = 648.0
 color = Color(0.69, 0.69, 0.69, 0.79607844)
 
 [node name="start_main_menu_button" type="Button" parent="main_menu" unique_id=488010509]
@@ -222,6 +232,15 @@ text = "Ticking
 Time
 Shooters!"
 
+[node name="main_menu_total_kills" type="Label" parent="main_menu" unique_id=1513591031]
+unique_name_in_owner = true
+offset_left = 6.0
+offset_top = 616.0
+offset_right = 99.0
+offset_bottom = 639.0
+theme_override_colors/font_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+text = "Total Kills: 0"
+
 [node name="upgrade" type="CanvasLayer" parent="." unique_id=1891330067]
 unique_name_in_owner = true
 layer = 15
@@ -229,7 +248,7 @@ visible = false
 
 [node name="ColorRect" type="ColorRect" parent="upgrade" unique_id=1465701719]
 offset_right = 510.0
-offset_bottom = 641.0
+offset_bottom = 664.0
 color = Color(0.69, 0.69, 0.69, 0.79607844)
 
 [node name="Title" type="Label" parent="upgrade" unique_id=1447257190]
@@ -297,7 +316,7 @@ offset_top = 328.0
 offset_right = 477.0
 offset_bottom = 351.0
 theme_override_colors/font_color = Color(0.12225223, 0.12225223, 0.12225223, 1)
-text = "3 Seconds"
+text = "1 Seconds"
 
 [node name="max_slowness_button" type="Button" parent="upgrade/max_slowness" unique_id=1541826324]
 unique_name_in_owner = true
@@ -346,7 +365,7 @@ offset_top = 328.0
 offset_right = 477.0
 offset_bottom = 351.0
 theme_override_colors/font_color = Color(0.12225223, 0.12225223, 0.12225223, 1)
-text = "0.2 Per Second"
+text = "0.3 Per Second"
 
 [node name="slowness_regen_button" type="Button" parent="upgrade/slowness_regen" unique_id=2067359594]
 unique_name_in_owner = true
@@ -395,7 +414,7 @@ offset_top = 328.0
 offset_right = 477.0
 offset_bottom = 351.0
 theme_override_colors/font_color = Color(0.12225223, 0.12225223, 0.12225223, 1)
-text = "2 Lives"
+text = "1 Lives"
 
 [node name="start_lives_button" type="Button" parent="upgrade/start_lives" unique_id=57356817]
 unique_name_in_owner = true
@@ -483,7 +502,7 @@ offset_top = 328.0
 offset_right = 363.0
 offset_bottom = 351.0
 theme_override_colors/font_color = Color(0.12591085, 0.12591085, 0.12591082, 1)
-text = "Adds one max slowness second:"
+text = "Increases bullet speed:"
 
 [node name="bullet_speed_varible" type="Label" parent="upgrade/bullet_speed" unique_id=845379087]
 unique_name_in_owner = true
@@ -493,7 +512,7 @@ offset_top = 328.0
 offset_right = 477.0
 offset_bottom = 351.0
 theme_override_colors/font_color = Color(0.12225223, 0.12225223, 0.12225223, 1)
-text = "3 Seconds"
+text = "Speed = 400"
 
 [node name="bullet_speed_button" type="Button" parent="upgrade/bullet_speed" unique_id=1228575801]
 unique_name_in_owner = true
@@ -572,9 +591,6 @@ offset_bottom = 218.0
 theme_override_font_sizes/font_size = 24
 text = "40s Left"
 
-[node name="GL" type="Node2D" parent="." unique_id=651242853]
-script = ExtResource("4_jyhfs")
-
 [connection signal="pressed" from="Foreground/foreground_pause" to="Player" method="_on_foreground_pause_pressed"]
 [connection signal="pressed" from="game_over_canvas/restart_game_over_button" to="Player" method="_on_restart_game_over_button_pressed"]
 [connection signal="pressed" from="game_over_canvas/mainmenu_game_over_button" to="Player" method="_on_mainmenu_game_over_button_pressed"]
@@ -582,5 +598,9 @@ script = ExtResource("4_jyhfs")
 [connection signal="pressed" from="main_menu/main_menu_upgrade" to="Player" method="_on_main_menu_upgrade_pressed"]
 [connection signal="pressed" from="upgrade/upgrade_back_button" to="Player" method="_on_upgrade_back_button_pressed"]
 [connection signal="pressed" from="upgrade/max_slowness/max_slowness_button" to="GL" method="_on_max_slowness_button_pressed"]
+[connection signal="pressed" from="upgrade/slowness_regen/slowness_regen_button" to="GL" method="_on_slowness_regen_button_pressed"]
+[connection signal="pressed" from="upgrade/start_lives/start_lives_button" to="GL" method="_on_start_lives_button_pressed"]
+[connection signal="pressed" from="upgrade/fire_cooldown/fire_cooldown_button" to="GL" method="_on_fire_cooldown_button_pressed"]
+[connection signal="pressed" from="upgrade/bullet_speed/bullet_speed_button" to="GL" method="_on_bullet_speed_button_pressed"]
 [connection signal="pressed" from="pause_menu/pause_menu_unpause" to="Player" method="_on_pause_menu_unpause_pressed"]
 [connection signal="pressed" from="pause_menu/pause_menu_main_menu" to="Player" method="_on_pause_menu_main_menu_pressed"]
