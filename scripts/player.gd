@@ -33,6 +33,9 @@ var lives: float = start_lives
 
 @onready var foreground: CanvasLayer = %Foreground
 
+@onready var main_menu_canvas: CanvasLayer = %main_menu
+@onready var menu_start: Button = %start_main_menu_button
+
 var _was_slowing: bool = false
 
 func _physics_process(delta: float) -> void:
@@ -129,9 +132,13 @@ func restart():
 	game_over_canvas.visible = false
 	Global._is_game_over = false
 	foreground.visible = true
+	main_menu_canvas.visible = false
 
 func main_menu():
-	print ("open main menu")
+	Global._is_game_over = true
+	main_menu_canvas.visible = true
+	foreground.visible = false 
+	game_over_canvas.visible = false
 
 func _on_restart_game_over_button_pressed() -> void:
 	restart()
@@ -139,3 +146,7 @@ func _on_restart_game_over_button_pressed() -> void:
 
 func _on_mainmenu_game_over_button_pressed() -> void:
 	main_menu()
+
+
+func _on_start_main_menu_button_pressed() -> void:
+	restart()
