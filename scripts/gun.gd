@@ -3,9 +3,15 @@ extends Node2D
 
 @export var bullet_scene: PackedScene
 @onready var muzzle: Marker2D = %Muzzle
-@onready var fire_cooldown = %fire_cooldown
+@onready var fire_cooldown = %fire_cooldown #the actual timer
+var global_fire_cooldown = Global.fire_cooldown # the time i set the timer
+
+func _ready() -> void:
+	fire_cooldown.start(global_fire_cooldown)
 
 func _process(delta: float) -> void:
+	global_fire_cooldown = Global.fire_cooldown
+	
 	if Global._is_game_over :
 		return
 	look_at(get_global_mouse_position())
@@ -21,4 +27,4 @@ func shoot() -> void:
 	bullet.global_rotation = muzzle.global_rotation
 	get_tree().current_scene.add_child(bullet)
 	
-	fire_cooldown.start()
+	fire_cooldown.start(global_fire_cooldown)

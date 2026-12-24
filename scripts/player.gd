@@ -9,12 +9,12 @@ class_name Player
 #for the slowdown function thing
 @onready var slow_label: Label = %"Slow Down Label"
 @onready var per_sec: Timer = %slow_cooldown_per_secs
-@export var max_slow_points := 3.0
+var max_slow_points: float = Global.max_slowness
 @export var slow_points: float = 0.0
 @export var _slow_tick_accum: float = 0.0
-@export var slowness_regen: float = 0.8
+var slowness_regen: float = Global.slowness_regen
 
-@export var start_lives = 3
+var start_lives: float = Global.start_lives
 var lives: float = start_lives
 @onready var lives_label: Label = %"Lives Label"
 
@@ -36,9 +36,17 @@ var lives: float = start_lives
 @onready var main_menu_canvas: CanvasLayer = %main_menu
 @onready var menu_start: Button = %start_main_menu_button
 
+@onready var pause_menu: CanvasLayer =  %pause_menu
+@onready var upgrade_canvas: CanvasLayer =  %upgrade
+
+
 var _was_slowing: bool = false
 
 func _physics_process(delta: float) -> void:
+	slowness_regen = Global.slowness_regen
+	max_slow_points = Global.max_slowness
+	start_lives = Global.start_lives
+	
 	kills_label.text = String.num(Global.kills, 0) + " Kills."
 	
 	if Global._is_game_over == false:
@@ -139,6 +147,8 @@ func main_menu():
 	main_menu_canvas.visible = true
 	foreground.visible = false 
 	game_over_canvas.visible = false
+	pause_menu.visible = false
+	upgrade_canvas.visible = false
 
 func _on_restart_game_over_button_pressed() -> void:
 	restart()
@@ -150,3 +160,37 @@ func _on_mainmenu_game_over_button_pressed() -> void:
 
 func _on_start_main_menu_button_pressed() -> void:
 	restart()
+
+
+func _on_foreground_pause_pressed() -> void:
+	var kills_paused_label: Label = %pause_menu_Kills
+	var lives_paused_label: Label = %pause_menu_lives
+	var time_paused_label: Label = %pause_menu_time_left
+	
+	Global._is_game_over = true
+	pause_menu.visible = true
+	
+	kills_paused_label.text = String.num(Global.kills, 0 ) + " Kills"
+	lives_paused_label.text = String.num(lives, 0) + " Lives Left"
+	time_paused_label.text = String.num(main_timer, 1) + "s Left"
+	
+	foreground.visible = false
+	
+
+func _on_pause_menu_unpause_pressed() -> void:
+	Global._is_game_over = false
+	pause_menu.visible = false
+	foreground.visible = true
+
+func _on_pause_menu_main_menu_pressed() -> void:
+	main_menu()
+
+func _on_main_menu_upgrade_pressed() -> void:
+	var dollars: Label = %dollas
+	main_menu_canvas.visible = false
+	upgrade_canvas.visible = true
+	dollars.text = "$" + String.num(Global.dollars, 2)
+
+
+func _on_upgrade_back_button_pressed() -> void:
+	main_menu()
