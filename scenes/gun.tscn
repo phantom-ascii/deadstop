@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://85mtcse0f3fg" path="res://scripts/gun.gd" id="1_x77fm"]
 [ext_resource type="PackedScene" uid="uid://d1v0btytgkrwl" path="res://scenes/bullet.tscn" id="2_og67c"]
+[ext_resource type="AudioStream" uid="uid://61yqrqtgtehp" path="res://assets/audio/shot1.wav" id="3_gp1hk"]
 
 [node name="Gun" type="Node2D" unique_id=851479743]
 script = ExtResource("1_x77fm")
 bullet_scene = ExtResource("2_og67c")
+shoot_sfx = ExtResource("3_gp1hk")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=829938435]
 offset_left = 24.0

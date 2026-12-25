@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Enemy
 
+@export var death_sfx: AudioStream
+
 @export var speed: float = 200
 var player: Node2D
 
@@ -20,6 +22,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Bullet:
+		Global.play_sfx(death_sfx)
 		Global.kills += 1
 		Global.total_kills += 1
 		Global.dollars += 1

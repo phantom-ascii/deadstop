@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj208pepfydt0"]
 
 [ext_resource type="Script" uid="uid://c7or7ovq2kcsd" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="AudioStream" uid="uid://cymdat0dvv4p3" path="res://assets/audio/enemydeath.wav" id="2_md0e3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
 radius = 16.03122
@@ -10,6 +11,7 @@ size = Vector2(34, 34)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1895834701 groups=["enemies"]]
 script = ExtResource("1_7p1mj")
+death_sfx = ExtResource("2_md0e3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1543500002]
 offset_left = -16.0

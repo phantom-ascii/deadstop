@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
+@export var select_sfx: AudioStream
+
 @onready var total_kills_label_main_menu: Label =  %main_menu_total_kills
 
 @onready var player_camera: Camera2D = %player_camera
@@ -118,12 +120,15 @@ func game_over():
 		game_over_canvas.visible = true
 		game_over_stats.text = String.num(Global.kills, 0) + " Kills."
 		return
-
-
+		
+@export var dead_sfx: AudioStream
+@export var life_restart_sfx: AudioStream
 func life_restart():
+	Global.play_sfx(life_restart_sfx)
 	lives -= 1
 	get_tree().call_group("enemies", "queue_free")
 	if lives <= 0:
+		Global.play_sfx(dead_sfx)
 		game_over()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -132,6 +137,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		print("touching an enemy")
 
 func restart():
+	global_position = Vector2(0, 0)
 	Global.kills = 0
 	_slow_tick_accum = 0.0
 	_was_slowing = false
@@ -153,18 +159,22 @@ func main_menu():
 	upgrade_canvas.visible = false
 
 func _on_restart_game_over_button_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	restart()
 
 
 func _on_mainmenu_game_over_button_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	main_menu()
 
 
 func _on_start_main_menu_button_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	restart()
 
 
 func _on_foreground_pause_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	var kills_paused_label: Label = %pause_menu_Kills
 	var lives_paused_label: Label = %pause_menu_lives
 	var time_paused_label: Label = %pause_menu_time_left
@@ -180,14 +190,17 @@ func _on_foreground_pause_pressed() -> void:
 	
 
 func _on_pause_menu_unpause_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	Global._is_game_over = false
 	pause_menu.visible = false
 	foreground.visible = true
 
 func _on_pause_menu_main_menu_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	main_menu()
 
 func _on_main_menu_upgrade_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	var dollars: Label = %dollas
 	main_menu_canvas.visible = false
 	upgrade_canvas.visible = true
@@ -195,4 +208,5 @@ func _on_main_menu_upgrade_pressed() -> void:
 
 
 func _on_upgrade_back_button_pressed() -> void:
+	Global.play_sfx(select_sfx)
 	main_menu()
