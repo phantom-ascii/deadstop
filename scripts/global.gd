@@ -59,6 +59,10 @@ func _on_max_slowness_button_pressed() -> void:
 	else:
 		not_enough_money()
 
+@export var intro_sfx: AudioStream
+func _ready() -> void:
+	play_sfx(intro_sfx, 1, 1)
+
 func _on_slowness_regen_button_pressed() -> void:
 	if Global.dollars >= slowness_regen_cost:
 		play_sfx(upgrade_sfx)

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bbakwnwy3toif" path="res://assets/sprites/ui/btn_hover.png" id="1_sm4hy"]
 [ext_resource type="Texture2D" uid="uid://bcpoxjge3hojn" path="res://assets/sprites/ui/btn_normal.png" id="2_2huaw"]
 [ext_resource type="Texture2D" uid="uid://cc6qv7um3ci4n" path="res://assets/sprites/ui/btn_pressed.png" id="3_erevw"]
+[ext_resource type="FontFile" uid="uid://d332usf4hsbua" path="res://assets/font/VCR_OSD_MONO_1.001.ttf" id="4_2huaw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iivr7"]
 texture = ExtResource("1_sm4hy")
@@ -26,6 +27,7 @@ texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
 [resource]
+default_font = ExtResource("4_2huaw")
 Button/styles/hover = SubResource("StyleBoxTexture_iivr7")
 Button/styles/normal = SubResource("StyleBoxTexture_sy0kn")
 Button/styles/pressed = SubResource("StyleBoxTexture_kh5jo")

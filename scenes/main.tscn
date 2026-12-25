@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://b5muh2ky1at5u" path="res://assets/audio/upgrade.wav" id="2_tefeu"]
 [ext_resource type="Script" uid="uid://bs2q0mebfy6wh" path="res://scripts/global.gd" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://c86ahva3dwulr" path="res://assets/sprites/stars_far.png" id="4_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://drbnke2hwu306" path="res://assets/audio/intro.wav" id="4_trceg"]
 [ext_resource type="Texture2D" uid="uid://bhkdf0i7j5434" path="res://assets/sprites/stars_near.png" id="5_tipki"]
 [ext_resource type="Texture2D" uid="uid://2w8ubotcwm1x" path="res://assets/sprites/nebula.png" id="6_85g3d"]
 [ext_resource type="Theme" uid="uid://d2s67s2oceke8" path="res://assets/sprites/ui/deadstop_theme.tres" id="8_tipki"]
@@ -22,6 +23,7 @@ y_sort_enabled = true
 script = ExtResource("4_jyhfs")
 upgrade_sfx = ExtResource("2_tefeu")
 insuffiecient_sfx = ExtResource("12_0ld40")
+intro_sfx = ExtResource("4_trceg")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=357297112]
 layer = -20
@@ -77,11 +79,11 @@ theme = ExtResource("8_tipki")
 
 [node name="Time Left Label" type="Label" parent="Foreground/Control" unique_id=411491959]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 4.0
 offset_right = 156.0
 offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.99400145, 0.61217815, 0.8707872, 1)
 theme_override_font_sizes/font_size = 45
 text = "60.00"
 
@@ -93,17 +95,18 @@ offset_left = 5.0
 offset_top = 75.0
 offset_right = 45.0
 offset_bottom = 117.0
+theme_override_colors/font_color = Color(12.16551, 6.1733036, 8.370447, 1)
 theme_override_font_sizes/font_size = 30
 text = "x0"
 
 [node name="Slow Down Label" type="Label" parent="Foreground/Control" unique_id=1595942055]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = 793.0
-offset_top = 638.0
-offset_right = 1202.0
-offset_bottom = 669.0
+offset_left = 864.0
+offset_top = 675.0
+offset_right = 1273.0
+offset_bottom = 706.0
+theme_override_colors/font_color = Color(1, 0.6914865, 0.6750787, 1)
 theme_override_font_sizes/font_size = 22
 text = "0 Seconds Left"
 horizontal_alignment = 2
@@ -115,7 +118,7 @@ offset_left = 6.0
 offset_top = 53.0
 offset_right = 80.0
 offset_bottom = 87.0
-theme_override_colors/font_color = Color(0.21230483, 0.21230483, 0.21230483, 1)
+theme_override_colors/font_color = Color(12.16551, 6.1733036, 8.370447, 1)
 theme_override_font_sizes/font_size = 24
 text = "0 Kills."
 
@@ -628,7 +631,7 @@ offset_top = 8.0
 offset_right = 209.0
 offset_bottom = 80.0
 theme_override_colors/font_color = Color(0.11098004, 0.023935461, 0.047787897, 1)
-theme_override_font_sizes/font_size = 70
+theme_override_font_sizes/font_size = 90
 text = "Paused..."
 
 [node name="pause_menu_main_menu" type="Button" parent="pause_menu/Control" unique_id=1502517645]
@@ -644,37 +647,45 @@ text = "Quit To Main Menu"
 [node name="pause_menu_Kills" type="Label" parent="pause_menu/Control" unique_id=494626676]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 32.0
-offset_top = 456.0
-offset_right = 106.0
-offset_bottom = 490.0
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 164.0
+offset_bottom = 277.0
 theme_override_colors/font_color = Color(0.11098004, 0.023935461, 0.047787897, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 50
 text = "0 Kills"
 
 [node name="pause_menu_lives" type="Label" parent="pause_menu/Control" unique_id=957833169]
 unique_name_in_owner = true
-modulate = Color(0.2231029, 0.2231029, 0.22310287, 1)
 layout_mode = 0
-offset_left = 32.0
-offset_top = 488.0
-offset_right = 177.0
-offset_bottom = 530.0
+offset_left = 24.0
+offset_top = 252.0
+offset_right = 294.0
+offset_bottom = 321.0
 theme_override_colors/font_color = Color(0.11098004, 0.023935461, 0.047787897, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 50
 text = "3 Lives Left"
 
 [node name="pause_menu_time_left" type="Label" parent="pause_menu/Control" unique_id=536669278]
 unique_name_in_owner = true
-modulate = Color(0.2231029, 0.2231029, 0.22310287, 1)
 layout_mode = 0
-offset_left = 34.0
-offset_top = 520.0
-offset_right = 179.0
-offset_bottom = 562.0
+offset_left = 26.0
+offset_top = 297.0
+offset_right = 215.0
+offset_bottom = 366.0
 theme_override_colors/font_color = Color(0.11098004, 0.023935461, 0.047787897, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 50
 text = "40s Left"
+
+[node name="msg" type="Label" parent="pause_menu/Control" unique_id=1701503958]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 520.0
+offset_right = 289.0
+offset_bottom = 589.0
+theme_override_colors/font_color = Color(0.11098004, 0.023935461, 0.047787897, 1)
+theme_override_font_sizes/font_size = 30
+text = "Dont Give Up Now!"
 
 [node name="tutorial" type="CanvasLayer" parent="." unique_id=806706199]
 unique_name_in_owner = true
