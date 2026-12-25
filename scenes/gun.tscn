@@ -9,16 +9,9 @@ script = ExtResource("1_x77fm")
 bullet_scene = ExtResource("2_og67c")
 shoot_sfx = ExtResource("3_gp1hk")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=829938435]
-offset_left = 8.0
-offset_top = -8.0
-offset_right = 40.0
-offset_bottom = 8.0
-color = Color(0.56, 0.56, 0.56, 0)
-
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1801896691]
 unique_name_in_owner = true
-position = Vector2(48, 0)
+position = Vector2(32, 0)
 
 [node name="fire_cooldown" type="Timer" parent="." unique_id=961512124]
 unique_name_in_owner = true

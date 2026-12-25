@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://dy8nfqhvvw6sm"]
 
 [ext_resource type="PackedScene" uid="uid://7048xvl2a2e2" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://bj208pepfydt0" path="res://scenes/enemy.tscn" id="2_0wfyh"]
 [ext_resource type="AudioStream" uid="uid://b5muh2ky1at5u" path="res://assets/audio/upgrade.wav" id="2_tefeu"]
-[ext_resource type="PackedScene" uid="uid://cyc3c0g412wwq" path="res://scenes/place_holder_decor.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bs2q0mebfy6wh" path="res://scripts/global.gd" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://c86ahva3dwulr" path="res://assets/sprites/stars_far.png" id="4_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bhkdf0i7j5434" path="res://assets/sprites/stars_near.png" id="5_tipki"]
@@ -26,10 +24,11 @@ offset_left = -8.0
 offset_top = -8.0
 offset_right = 1288.0
 offset_bottom = 752.0
-color = Color(0.07450981, 0.007843138, 0.03137255, 1)
+color = Color(0.1094837, 0.024949566, 0.049111, 1)
 
 [node name="far" type="Parallax2D" parent="." unique_id=989719730]
-scroll_scale = Vector2(0.25, 0.25)
+z_index = -1
+scroll_scale = Vector2(0.05, 0.05)
 repeat_size = Vector2(256, 256)
 repeat_times = 10
 
@@ -37,22 +36,24 @@ repeat_times = 10
 position = Vector2(120, 120)
 texture = ExtResource("4_o6xl0")
 
+[node name="nebula" type="Parallax2D" parent="." unique_id=2132594987]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(4000, 4000)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="nebula" unique_id=200585903]
+position = Vector2(120, 120)
+scale = Vector2(3, 3)
+texture = ExtResource("6_85g3d")
+
 [node name="near" type="Parallax2D" parent="." unique_id=1512671512]
-scroll_scale = Vector2(0.55, 0.55)
+scroll_scale = Vector2(0.6, 0.6)
 repeat_size = Vector2(256, 256)
 repeat_times = 10
 
 [node name="Sprite2D" type="Sprite2D" parent="near" unique_id=764963549]
 position = Vector2(120, 120)
 texture = ExtResource("5_tipki")
-
-[node name="nebula" type="Parallax2D" parent="." unique_id=249893595]
-scroll_scale = Vector2(0.03, 0.03)
-repeat_size = Vector2(4000, 720)
-
-[node name="Sprite2D" type="Sprite2D" parent="nebula" unique_id=1220910935]
-position = Vector2(120, 120)
-texture = ExtResource("6_85g3d")
 
 [node name="Foreground" type="CanvasLayer" parent="." unique_id=958127724]
 unique_name_in_owner = true
@@ -112,62 +113,6 @@ unique_name_in_owner = true
 z_as_relative = false
 position = Vector2(576, 320)
 speed = 900.0
-
-[node name="Enemy" parent="." unique_id=1895834701 instance=ExtResource("2_0wfyh")]
-position = Vector2(72, 192)
-collision_layer = 3
-collision_mask = 3
-
-[node name="decor" type="Node2D" parent="." unique_id=1178409501]
-y_sort_enabled = true
-
-[node name="Place Holder Decor2" parent="decor" unique_id=1765178810 instance=ExtResource("3_sugp2")]
-position = Vector2(464, 464)
-
-[node name="Place Holder Decor3" parent="decor" unique_id=387082299 instance=ExtResource("3_sugp2")]
-position = Vector2(1336, 168)
-
-[node name="Place Holder Decor4" parent="decor" unique_id=1652096437 instance=ExtResource("3_sugp2")]
-position = Vector2(528, -40)
-
-[node name="Place Holder Decor5" parent="decor" unique_id=1620897148 instance=ExtResource("3_sugp2")]
-position = Vector2(-256, 72)
-
-[node name="Place Holder Decor6" parent="decor" unique_id=435430503 instance=ExtResource("3_sugp2")]
-position = Vector2(-288, 792)
-
-[node name="Place Holder Decor7" parent="decor" unique_id=1162703491 instance=ExtResource("3_sugp2")]
-position = Vector2(624, -40)
-
-[node name="Place Holder Decor8" parent="decor" unique_id=1225058918 instance=ExtResource("3_sugp2")]
-position = Vector2(656, 40)
-
-[node name="Place Holder Decor9" parent="decor" unique_id=1915349352 instance=ExtResource("3_sugp2")]
-position = Vector2(1312, 672)
-
-[node name="Place Holder Decor10" parent="decor" unique_id=1083714244 instance=ExtResource("3_sugp2")]
-position = Vector2(1152, 760)
-
-[node name="Place Holder Decor11" parent="decor" unique_id=1731500284 instance=ExtResource("3_sugp2")]
-position = Vector2(1232, 840)
-
-[node name="Place Holder Decor12" parent="decor" unique_id=339068811 instance=ExtResource("3_sugp2")]
-position = Vector2(424, 960)
-
-[node name="Place Holder Decor13" parent="decor" unique_id=1561961950 instance=ExtResource("3_sugp2")]
-position = Vector2(488, 992)
-
-[node name="Place Holder Decor14" parent="decor" unique_id=403349951 instance=ExtResource("3_sugp2")]
-position = Vector2(1248, -64)
-
-[node name="Place Holder Decor15" parent="decor" unique_id=150914461 instance=ExtResource("3_sugp2")]
-position = Vector2(-552, 336)
-
-[node name="Place Holder Decor16" parent="decor" unique_id=1665017692 instance=ExtResource("3_sugp2")]
-position = Vector2(-328, 432)
-
-[node name="Place Holder Decor" parent="decor" unique_id=1152931267 instance=ExtResource("3_sugp2")]
-position = Vector2(312, 552)
 
 [node name="game_over_canvas" type="CanvasLayer" parent="." unique_id=15063302]
 unique_name_in_owner = true
