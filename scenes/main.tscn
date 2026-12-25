@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cyc3c0g412wwq" path="res://scenes/place_holder_decor.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bs2q0mebfy6wh" path="res://scripts/global.gd" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://c86ahva3dwulr" path="res://assets/sprites/stars_far.png" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bhkdf0i7j5434" path="res://assets/sprites/stars_near.png" id="5_tipki"]
+[ext_resource type="Texture2D" uid="uid://2w8ubotcwm1x" path="res://assets/sprites/nebula.png" id="6_85g3d"]
 [ext_resource type="AudioStream" uid="uid://ceppqxx6crqba" path="res://assets/audio/insuffiecientmoney.wav" id="12_0ld40"]
 
 [node name="Main" type="Node2D" unique_id=19444830]
@@ -26,14 +28,31 @@ offset_right = 1288.0
 offset_bottom = 752.0
 color = Color(0.07450981, 0.007843138, 0.03137255, 1)
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=989719730]
+[node name="far" type="Parallax2D" parent="." unique_id=989719730]
 scroll_scale = Vector2(0.25, 0.25)
 repeat_size = Vector2(256, 256)
 repeat_times = 10
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=238623228]
+[node name="Sprite2D" type="Sprite2D" parent="far" unique_id=238623228]
 position = Vector2(120, 120)
 texture = ExtResource("4_o6xl0")
+
+[node name="near" type="Parallax2D" parent="." unique_id=1512671512]
+scroll_scale = Vector2(0.55, 0.55)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="near" unique_id=764963549]
+position = Vector2(120, 120)
+texture = ExtResource("5_tipki")
+
+[node name="nebula" type="Parallax2D" parent="." unique_id=249893595]
+scroll_scale = Vector2(0.03, 0.03)
+repeat_size = Vector2(4000, 720)
+
+[node name="Sprite2D" type="Sprite2D" parent="nebula" unique_id=1220910935]
+position = Vector2(120, 120)
+texture = ExtResource("6_85g3d")
 
 [node name="Foreground" type="CanvasLayer" parent="." unique_id=958127724]
 unique_name_in_owner = true
