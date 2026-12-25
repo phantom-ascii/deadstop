@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body is Bullet:
+	if body is Bullet or body is Enemy_Bullet:
 		Global.play_sfx(death_sfx)
 		Global.kills += 1
 		Global.total_kills += 1

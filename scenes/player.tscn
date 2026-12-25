@@ -7,14 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://rl6mpyjlhjwo" path="res://scenes/spawner.tscn" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://hdicg85m0oc3" path="res://assets/audio/hurt.wav" id="3_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://d3xk88bab3wjj" path="res://assets/sprites/player.png" id="5_fjrip"]
+[ext_resource type="PackedScene" uid="uid://c4it124px6y6" path="res://scenes/spawner_shooting.tscn" id="8_smehm"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(54.5, 46)
+[sub_resource type="CircleShape2D" id="CircleShape2D_0fd4y"]
+radius = 35.875
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
-radius = 24.0
+radius = 20.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1828854462]
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("1_3vyb7")
 select_sfx = ExtResource("2_tuyoq")
 dead_sfx = ExtResource("2_qlg0r")
@@ -28,8 +31,8 @@ texture = ExtResource("5_fjrip")
 [node name="Area2D" type="Area2D" parent="." unique_id=106857132]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2071856772]
-position = Vector2(-12, 0)
-shape = SubResource("RectangleShape2D_qhqgy")
+position = Vector2(-13.875, 1)
+shape = SubResource("CircleShape2D_0fd4y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1530912912]
 position = Vector2(-18, 0)
@@ -50,5 +53,8 @@ position = Vector2(-512, -344)
 unique_name_in_owner = true
 one_shot = true
 autostart = true
+
+[node name="Spawner_shooting" parent="." unique_id=1315176696 instance=ExtResource("8_smehm")]
+position = Vector2(-512, -344)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

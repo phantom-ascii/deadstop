@@ -121,6 +121,9 @@ func _process(delta: float) -> void:
 
 
 func game_over():
+	get_tree().call_group("bullets", "queue_free")
+	get_tree().call_group("enemies", "queue_free")
+	
 	if Global._is_game_over == false :
 		Global._is_game_over = true
 		Engine.time_scale = 1.0
@@ -145,11 +148,14 @@ func life_restart():
 		game_over()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body is Enemy:
+	if body is Enemy or body is Enemy_shooting or body is Enemy_Bullet:
 		life_restart()
 		print("touching an enemy")
 
 func restart():
+	get_tree().call_group("bullets", "queue_free")
+	get_tree().call_group("enemies", "queue_free")
+	
 	global_position = Vector2(0, 0)
 	Global.kills = 0
 	_slow_tick_accum = 0.0
@@ -163,6 +169,9 @@ func restart():
 	main_menu_canvas.visible = false
 
 func main_menu():
+	get_tree().call_group("bullets", "queue_free")
+	get_tree().call_group("enemies", "queue_free")
+	
 	total_kills_label_main_menu.text = "Total Kills: " + String.num(Global.total_kills, 0)
 	Global._is_game_over = true
 	main_menu_canvas.visible = true

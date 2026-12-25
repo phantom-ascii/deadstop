@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b1wf0vcxun6yu"]
+
+[ext_resource type="Script" uid="uid://b6vsuanp3hc6u" path="res://scripts/bullet_enemy.gd" id="1_resul"]
+[ext_resource type="Texture2D" uid="uid://bbbbp7l0w4wow" path="res://assets/sprites/bullet.png" id="2_hmyi3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mkf8s"]
+size = Vector2(36, 6)
+
+[node name="Bullet_enemy" type="CharacterBody2D" unique_id=1800802481]
+script = ExtResource("1_resul")
+
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=990948715]
+modulate = Color(1, 0.45999998, 0.45999998, 1)
+position = Vector2(-7, 0)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("2_hmyi3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082126851 groups=["bullets"]]
+position = Vector2(20, 0)
+shape = SubResource("RectangleShape2D_mkf8s")
+
+[node name="Suicide Timer" type="Timer" parent="." unique_id=1238509677]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true

@@ -15,7 +15,7 @@ rotation = 1.5707964
 scale = Vector2(3, 3)
 texture = ExtResource("2_y25gk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082126851]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082126851 groups=["bullets"]]
 position = Vector2(20, 0)
 shape = SubResource("RectangleShape2D_mkf8s")
 

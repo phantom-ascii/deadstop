@@ -7,10 +7,12 @@ var dollars: float = 0
 
 @export var upgrade_sfx: AudioStream
 
+@export var enemy_bullet_speed = 50
+
 @export var max_slowness = 1
 @export var slowness_regen = 0.3
 @export var start_lives = 1
-@export var fire_cooldown = 1
+@export var fire_cooldown = 0.8
 @export var bullet_speed = 1000
 
 @onready var max_slowness_button: Button = %max_slowness_button
@@ -85,7 +87,7 @@ func _on_fire_cooldown_button_pressed() -> void:
 	if Global.dollars >= fire_cooldown_cost:
 		play_sfx(upgrade_sfx)
 		Global.dollars -= fire_cooldown_cost
-		Global.fire_cooldown -= 0.1 
+		Global.fire_cooldown -= 0.3 
 		fire_cooldown_var.text = "1 Bullet Per " + String.num(Global.fire_cooldown, 0) + "s"
 		fire_cooldown_cost *= 2
 		fire_cooldown_dollars.text = "$" + String.num(fire_cooldown_cost, 0)
@@ -97,7 +99,7 @@ func _on_bullet_speed_button_pressed() -> void:
 	if Global.dollars >= bullet_speed_cost:
 		play_sfx(upgrade_sfx)
 		Global.dollars -= bullet_speed_cost
-		Global.bullet_speed += 100
+		Global.bullet_speed += 400
 		bullet_speed_var.text = "Speed = " + String.num(Global.bullet_speed, 0)
 		bullet_speed_cost *= 2
 		bullet_speed_dollars.text = "$" + String.num(bullet_speed_cost, 0)
