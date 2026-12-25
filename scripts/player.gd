@@ -49,14 +49,40 @@ var _was_slowing: bool = false
 @onready var camera: Camera2D = %player_camera
 @onready var player_node: Node2D = %Player
 
+var _menu_cam_target: Vector2 = Vector2(150, 150)
+var _menu_cam_timer: float = 0.0
+
+func _pick_menu_cam_target() -> void:
+	_menu_cam_target = Vector2(randf_range(-400, 400), randf_range(-400, 400))
+	_menu_cam_timer = randf_range(2.5, 4.5)
+	
+
+func _ready() -> void:
+	%Player.global_position = Vector2(0, 0)
+	%player_camera.global_position = Vector2.ZERO
+	%Player.visible = false
+	menu_active = true
+
 func move_towards_player(delta: float) -> void:
-	if not is_instance_valid(camera) or not is_instance_valid(player_node):
+	if not is_instance_valid(camera):
+		return
+
+	if menu_active:
+		_menu_cam_timer -= delta
+		if _menu_cam_timer <= 0.0 or camera.global_position.distance_to(_menu_cam_target) < 16.0:
+			_pick_menu_cam_target()
+		var menu_weight := 1.0 - exp(-1.5 * delta)
+		camera.global_position = camera.global_position.lerp(_menu_cam_target, menu_weight)
+		return
+
+	if not is_instance_valid(player_node):
 		return
 
 	var weight := 1.0 - exp(-follow_speed * delta)
 	camera.global_position = camera.global_position.lerp(player_node.global_position, weight)
 
 func _physics_process(delta: float) -> void:
+	
 	move_towards_player(delta)
 	look_at(get_global_mouse_position())
 	slowness_regen = Global.slowness_regen
@@ -90,7 +116,7 @@ func _physics_process(delta: float) -> void:
 		slow_label.text = "Slow Down" + " Seconds Left: " + String.num(slow_points, 0)
 		var zoom_t := 1.0 - exp(-zoom_speed * real_delta)
 		
-		if slow_input:
+		if slow_input and menu_active == false:
 			player_camera.zoom = player_camera.zoom.lerp(slow_zoomed_camera, zoom_t)
 			Engine.time_scale = 0.5
 			_slow_tick_accum += real_delta
@@ -153,6 +179,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		print("touching an enemy")
 
 func restart():
+	menu_active = false
+	%Player.visible = true
 	get_tree().call_group("bullets", "queue_free")
 	get_tree().call_group("enemies", "queue_free")
 	
@@ -168,9 +196,17 @@ func restart():
 	foreground.visible = true
 	main_menu_canvas.visible = false
 
+
+var menu_active := false
 func main_menu():
+	menu_active = true
 	get_tree().call_group("bullets", "queue_free")
 	get_tree().call_group("enemies", "queue_free")
+	
+	%tutorial.visible = false
+	
+	%Player.global_position = Vector2(0, 0)
+	%Player.visible = false
 	
 	total_kills_label_main_menu.text = "Total Kills: " + String.num(Global.total_kills, 0)
 	Global._is_game_over = true
@@ -179,16 +215,6 @@ func main_menu():
 	game_over_canvas.visible = false
 	pause_menu.visible = false
 	upgrade_canvas.visible = false
-
-func _on_restart_game_over_button_pressed() -> void:
-	Global.play_sfx(select_sfx)
-	restart()
-
-
-func _on_mainmenu_game_over_button_pressed() -> void:
-	Global.play_sfx(select_sfx)
-	main_menu()
-
 
 func _on_start_main_menu_button_pressed() -> void:
 	Global.play_sfx(select_sfx)
@@ -232,3 +258,24 @@ func _on_main_menu_upgrade_pressed() -> void:
 func _on_upgrade_back_button_pressed() -> void:
 	Global.play_sfx(select_sfx)
 	main_menu()
+
+
+func _on_restart_game_over_button_pressed() -> void:
+	Global.play_sfx(select_sfx)
+	restart()
+
+func _on_mainmenu_game_over_button_pressed() -> void:
+	Global.play_sfx(select_sfx)
+	main_menu()
+
+
+func _on_tutorial_back_btn_pressed() -> void:
+	Global.play_sfx(select_sfx)
+	main_menu()
+
+
+func _on_main_menu_tutorial_pressed() -> void:
+	Global.play_sfx(select_sfx)
+	main_menu_canvas.visible = false
+	%tutorial.visible = true
+	

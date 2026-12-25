@@ -6,12 +6,24 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iivr7"]
 texture = ExtResource("1_sm4hy")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sy0kn"]
 texture = ExtResource("2_2huaw")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kh5jo"]
 texture = ExtResource("3_erevw")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
 
 [resource]
 Button/styles/hover = SubResource("StyleBoxTexture_iivr7")

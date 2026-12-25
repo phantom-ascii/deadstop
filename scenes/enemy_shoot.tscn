@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dln3j7p4nx1g2" path="res://scripts/enemy_shooting.gd" id="1_u1wfp"]
 [ext_resource type="AudioStream" uid="uid://cymdat0dvv4p3" path="res://assets/audio/enemydeath.wav" id="2_moh3a"]
-[ext_resource type="Texture2D" uid="uid://q23onscmsnmp" path="res://assets/sprites/enemy.png" id="3_pseqn"]
 [ext_resource type="PackedScene" uid="uid://b1wf0vcxun6yu" path="res://scenes/bullet_enemy.tscn" id="3_sovbq"]
 [ext_resource type="AudioStream" uid="uid://61yqrqtgtehp" path="res://assets/audio/shot1.wav" id="4_7ksbn"]
+[ext_resource type="Texture2D" uid="uid://br7y2iai45j4d" path="res://assets/sprites/shooting_enemy.png" id="5_pseqn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
 radius = 24.0
@@ -19,10 +19,9 @@ bullet_scene = ExtResource("3_sovbq")
 shoot_sfx = ExtResource("4_7ksbn")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2097786727]
-modulate = Color(1, 0, 0.20000029, 1)
 rotation = 1.5707964
 scale = Vector2(3, 3)
-texture = ExtResource("3_pseqn")
+texture = ExtResource("5_pseqn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144496656]
 shape = SubResource("CircleShape2D_jyhfs")
@@ -30,15 +29,16 @@ shape = SubResource("CircleShape2D_jyhfs")
 [node name="Area2D" type="Area2D" parent="." unique_id=1723879133]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1500949932]
+position = Vector2(-7, 0)
 shape = SubResource("CircleShape2D_vwcdd")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=2105587574]
 unique_name_in_owner = true
-position = Vector2(32, -24)
+position = Vector2(24, -24)
 
 [node name="Marker2D2" type="Marker2D" parent="." unique_id=418558645 groups=["enemies"]]
 unique_name_in_owner = true
-position = Vector2(32, 24)
+position = Vector2(24, 24)
 
 [node name="enemy_fire_cooldown" type="Timer" parent="." unique_id=338763030]
 unique_name_in_owner = true

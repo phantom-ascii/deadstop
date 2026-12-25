@@ -53,7 +53,7 @@ func _on_max_slowness_button_pressed() -> void:
 		Global.dollars -= max_slowness_cost
 		Global.max_slowness += 1
 		max_slowness_var.text = String.num(Global.max_slowness, 0) + " Seconds"
-		max_slowness_cost *= 2
+		max_slowness_cost *= 1.3
 		max_slowness_dollars.text = "$" + String.num(max_slowness_cost, 0)
 		dollars_label_upgrade_menu.text = "$" + String.num(Global.dollars, 2)
 	else:
@@ -65,7 +65,7 @@ func _on_slowness_regen_button_pressed() -> void:
 		Global.dollars -= slowness_regen_cost
 		Global.slowness_regen += 0.1
 		slowness_regen_var.text = String.num(Global.slowness_regen, 0) + " Per Second"
-		slowness_regen_cost *= 2
+		slowness_regen_cost *= 1.3
 		slowness_regen_dollars.text = "$" + String.num(slowness_regen_cost, 0)
 		dollars_label_upgrade_menu.text = "$" + String.num(Global.dollars, 2)
 	else:
@@ -77,7 +77,7 @@ func _on_start_lives_button_pressed() -> void:
 		Global.dollars -= start_lives_cost
 		Global.start_lives += 1
 		start_lives_var.text = String.num(Global.start_lives, 0) + " Lives"
-		start_lives_cost *= 2
+		start_lives_cost *= 1.3
 		start_lives_dollars.text = "$" + String.num(start_lives_cost, 0)
 		dollars_label_upgrade_menu.text = "$" + String.num(Global.dollars, 2)
 	else:
@@ -89,7 +89,7 @@ func _on_fire_cooldown_button_pressed() -> void:
 		Global.dollars -= fire_cooldown_cost
 		Global.fire_cooldown -= 0.3 
 		fire_cooldown_var.text = "1 Bullet Per " + String.num(Global.fire_cooldown, 0) + "s"
-		fire_cooldown_cost *= 2
+		fire_cooldown_cost *= 1.3
 		fire_cooldown_dollars.text = "$" + String.num(fire_cooldown_cost, 0)
 		dollars_label_upgrade_menu.text = "$" + String.num(Global.dollars, 2)
 	else:
@@ -101,7 +101,7 @@ func _on_bullet_speed_button_pressed() -> void:
 		Global.dollars -= bullet_speed_cost
 		Global.bullet_speed += 400
 		bullet_speed_var.text = "Speed = " + String.num(Global.bullet_speed, 0)
-		bullet_speed_cost *= 2
+		bullet_speed_cost *= 1.3
 		bullet_speed_dollars.text = "$" + String.num(bullet_speed_cost, 0)
 		dollars_label_upgrade_menu.text = "$" + String.num(Global.dollars, 2)
 	else:

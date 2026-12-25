@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://djd2opp56gy"]
+
+[ext_resource type="Texture2D" uid="uid://k32pfeiiacqv" path="res://assets/sprites/arrow.png" id="1_0a2ta"]
+
+[node name="indicator_arrow" type="Sprite2D" unique_id=1039070421]
+position = Vector2(-6, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("1_0a2ta")
