@@ -13,7 +13,6 @@ radius = 40.0
 [node name="Enemy" type="CharacterBody2D" unique_id=1895834701 groups=["enemies"]]
 script = ExtResource("1_7p1mj")
 death_sfx = ExtResource("2_md0e3")
-speed = 400.0
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2097786727]
 rotation = 1.5707964

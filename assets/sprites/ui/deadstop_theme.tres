@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3 uid="uid://d2s67s2oceke8"]
+
+[ext_resource type="Texture2D" uid="uid://bbakwnwy3toif" path="res://assets/sprites/ui/btn_hover.png" id="1_sm4hy"]
+[ext_resource type="Texture2D" uid="uid://bcpoxjge3hojn" path="res://assets/sprites/ui/btn_normal.png" id="2_2huaw"]
+[ext_resource type="Texture2D" uid="uid://cc6qv7um3ci4n" path="res://assets/sprites/ui/btn_pressed.png" id="3_erevw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iivr7"]
+texture = ExtResource("1_sm4hy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sy0kn"]
+texture = ExtResource("2_2huaw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kh5jo"]
+texture = ExtResource("3_erevw")
+
+[resource]
+Button/styles/hover = SubResource("StyleBoxTexture_iivr7")
+Button/styles/normal = SubResource("StyleBoxTexture_sy0kn")
+Button/styles/pressed = SubResource("StyleBoxTexture_kh5jo")

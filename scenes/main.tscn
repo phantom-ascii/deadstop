@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c86ahva3dwulr" path="res://assets/sprites/stars_far.png" id="4_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bhkdf0i7j5434" path="res://assets/sprites/stars_near.png" id="5_tipki"]
 [ext_resource type="Texture2D" uid="uid://2w8ubotcwm1x" path="res://assets/sprites/nebula.png" id="6_85g3d"]
+[ext_resource type="Theme" uid="uid://d2s67s2oceke8" path="res://assets/sprites/ui/deadstop_theme.tres" id="8_tipki"]
 [ext_resource type="AudioStream" uid="uid://ceppqxx6crqba" path="res://assets/audio/insuffiecientmoney.wav" id="12_0ld40"]
 
 [node name="Main" type="Node2D" unique_id=19444830]
@@ -171,13 +172,22 @@ text = "Quit To Main Menu"
 unique_name_in_owner = true
 layer = 15
 
-[node name="ColorRect" type="ColorRect" parent="main_menu" unique_id=710382772]
+[node name="Control" type="Control" parent="main_menu" unique_id=356707526]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("8_tipki")
+
+[node name="ColorRect" type="ColorRect" parent="main_menu/Control" unique_id=710382772]
+layout_mode = 0
 offset_right = 510.0
 offset_bottom = 728.0
 color = Color(0.69, 0.69, 0.69, 0.79607844)
 
-[node name="start_main_menu_button" type="Button" parent="main_menu" unique_id=488010509]
+[node name="start_main_menu_button" type="Button" parent="main_menu/Control" unique_id=488010509]
 unique_name_in_owner = true
+layout_mode = 0
 offset_left = 32.0
 offset_top = 444.0
 offset_right = 472.0
@@ -185,8 +195,9 @@ offset_bottom = 494.0
 theme_override_font_sizes/font_size = 25
 text = "Start!"
 
-[node name="main_menu_upgrade" type="Button" parent="main_menu" unique_id=1739802840]
+[node name="main_menu_upgrade" type="Button" parent="main_menu/Control" unique_id=1739802840]
 unique_name_in_owner = true
+layout_mode = 0
 offset_left = 32.0
 offset_top = 502.0
 offset_right = 472.0
@@ -194,7 +205,8 @@ offset_bottom = 552.0
 theme_override_font_sizes/font_size = 25
 text = "Upgrade!"
 
-[node name="Label" type="Label" parent="main_menu" unique_id=1341746084]
+[node name="Label" type="Label" parent="main_menu/Control" unique_id=1341746084]
+layout_mode = 0
 offset_left = 32.0
 offset_top = 32.0
 offset_right = 352.0
@@ -205,8 +217,9 @@ text = "Ticking
 Time
 Shooters!"
 
-[node name="main_menu_total_kills" type="Label" parent="main_menu" unique_id=1513591031]
+[node name="main_menu_total_kills" type="Label" parent="main_menu/Control" unique_id=1513591031]
 unique_name_in_owner = true
+layout_mode = 0
 offset_left = 6.0
 offset_top = 691.0
 offset_right = 99.0
@@ -570,8 +583,8 @@ unique_name_in_owner = true
 [connection signal="pressed" from="Foreground/foreground_pause" to="Player" method="_on_foreground_pause_pressed"]
 [connection signal="pressed" from="game_over_canvas/restart_game_over_button" to="Player" method="_on_restart_game_over_button_pressed"]
 [connection signal="pressed" from="game_over_canvas/mainmenu_game_over_button" to="Player" method="_on_mainmenu_game_over_button_pressed"]
-[connection signal="pressed" from="main_menu/start_main_menu_button" to="Player" method="_on_start_main_menu_button_pressed"]
-[connection signal="pressed" from="main_menu/main_menu_upgrade" to="Player" method="_on_main_menu_upgrade_pressed"]
+[connection signal="pressed" from="main_menu/Control/start_main_menu_button" to="Player" method="_on_start_main_menu_button_pressed"]
+[connection signal="pressed" from="main_menu/Control/main_menu_upgrade" to="Player" method="_on_main_menu_upgrade_pressed"]
 [connection signal="pressed" from="upgrade/upgrade_back_button" to="Player" method="_on_upgrade_back_button_pressed"]
 [connection signal="pressed" from="upgrade/max_slowness/max_slowness_button" to="GL" method="_on_max_slowness_button_pressed"]
 [connection signal="pressed" from="upgrade/slowness_regen/slowness_regen_button" to="GL" method="_on_slowness_regen_button_pressed"]
