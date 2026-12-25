@@ -2,23 +2,23 @@
 
 [ext_resource type="Script" uid="uid://c7or7ovq2kcsd" path="res://scripts/enemy.gd" id="1_7p1mj"]
 [ext_resource type="AudioStream" uid="uid://cymdat0dvv4p3" path="res://assets/audio/enemydeath.wav" id="2_md0e3"]
+[ext_resource type="Texture2D" uid="uid://q23onscmsnmp" path="res://assets/sprites/enemy.png" id="3_4ra3w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
-radius = 16.03122
+radius = 24.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
-size = Vector2(34, 34)
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwcdd"]
+radius = 32.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1895834701 groups=["enemies"]]
 script = ExtResource("1_7p1mj")
 death_sfx = ExtResource("2_md0e3")
+speed = 400.0
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1543500002]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0.9198868, 0.2770494, 0.19429556, 1)
+[node name="sprite" type="Sprite2D" parent="." unique_id=2097786727]
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("3_4ra3w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144496656]
 shape = SubResource("CircleShape2D_jyhfs")
@@ -26,6 +26,6 @@ shape = SubResource("CircleShape2D_jyhfs")
 [node name="Area2D" type="Area2D" parent="." unique_id=1723879133]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1500949932]
-shape = SubResource("RectangleShape2D_tbgi4")
+shape = SubResource("CircleShape2D_vwcdd")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

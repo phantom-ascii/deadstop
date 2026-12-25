@@ -6,9 +6,10 @@
 [ext_resource type="AudioStream" uid="uid://cucpqdcudhv5j" path="res://assets/audio/select.wav" id="2_tuyoq"]
 [ext_resource type="PackedScene" uid="uid://rl6mpyjlhjwo" path="res://scenes/spawner.tscn" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://hdicg85m0oc3" path="res://assets/audio/hurt.wav" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://d3xk88bab3wjj" path="res://assets/sprites/player.png" id="5_fjrip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(50, 50)
+size = Vector2(54.5, 46)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
 radius = 24.0
@@ -19,24 +20,22 @@ select_sfx = ExtResource("2_tuyoq")
 dead_sfx = ExtResource("2_qlg0r")
 life_restart_sfx = ExtResource("3_tuyoq")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=170827293]
-offset_left = -24.0
-offset_top = -48.0
-offset_right = 24.0
-color = Color(0.13277441, 0.49085504, 0.7115273, 1)
+[node name="sprite" type="Sprite2D" parent="." unique_id=792702039]
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("5_fjrip")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=106857132]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2071856772]
-position = Vector2(0, -24)
+position = Vector2(-12, 0)
 shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1530912912]
-position = Vector2(0, -24)
+position = Vector2(-18, 0)
 shape = SubResource("CircleShape2D_7p1mj")
 
 [node name="Gun" parent="." unique_id=851479743 instance=ExtResource("2_g2els")]
-position = Vector2(0, -24)
 
 [node name="hundreth_main_timer" type="Timer" parent="." unique_id=1647603911]
 unique_name_in_owner = true
@@ -46,9 +45,6 @@ autostart = true
 
 [node name="Spawner" parent="." unique_id=1113708442 instance=ExtResource("3_qhqgy")]
 position = Vector2(-512, -344)
-
-[node name="player_camera" type="Camera2D" parent="." unique_id=2123467953]
-unique_name_in_owner = true
 
 [node name="slow_cooldown_per_secs" type="Timer" parent="." unique_id=321966332]
 unique_name_in_owner = true

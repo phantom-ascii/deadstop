@@ -45,7 +45,20 @@ var lives: float = start_lives
 
 var _was_slowing: bool = false
 
+@export var follow_speed := 10.0
+@onready var camera: Camera2D = %player_camera
+@onready var player_node: Node2D = %Player
+
+func move_towards_player(delta: float) -> void:
+	if not is_instance_valid(camera) or not is_instance_valid(player_node):
+		return
+
+	var weight := 1.0 - exp(-follow_speed * delta)
+	camera.global_position = camera.global_position.lerp(player_node.global_position, weight)
+
 func _physics_process(delta: float) -> void:
+	move_towards_player(delta)
+	look_at(get_global_mouse_position())
 	slowness_regen = Global.slowness_regen
 	max_slow_points = Global.max_slowness
 	start_lives = Global.start_lives

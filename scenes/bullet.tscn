@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://d1v0btytgkrwl"]
 
 [ext_resource type="Script" uid="uid://dbjj6ro63rd0q" path="res://scripts/bullet.gd" id="1_mkf8s"]
+[ext_resource type="Texture2D" uid="uid://bbbbp7l0w4wow" path="res://assets/sprites/bullet.png" id="2_y25gk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mkf8s"]
-size = Vector2(16, 8)
+size = Vector2(36, 6)
 
 [node name="Bullet" type="CharacterBody2D" unique_id=1800802481]
 script = ExtResource("1_mkf8s")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1190665829]
-offset_top = -4.0
-offset_right = 16.0
-offset_bottom = 4.0
-color = Color(0.63146555, 0.27021533, 1.92523e-07, 1)
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=990948715]
+position = Vector2(-7, 0)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("2_y25gk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082126851]
-position = Vector2(8, 0)
+position = Vector2(20, 0)
 shape = SubResource("RectangleShape2D_mkf8s")
 
 [node name="Suicide Timer" type="Timer" parent="." unique_id=1238509677]

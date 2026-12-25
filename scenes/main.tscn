@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://b5muh2ky1at5u" path="res://assets/audio/upgrade.wav" id="2_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cyc3c0g412wwq" path="res://scenes/place_holder_decor.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bs2q0mebfy6wh" path="res://scripts/global.gd" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://c86ahva3dwulr" path="res://assets/sprites/stars_far.png" id="4_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://ceppqxx6crqba" path="res://assets/audio/insuffiecientmoney.wav" id="12_0ld40"]
 
 [node name="Main" type="Node2D" unique_id=19444830]
@@ -23,7 +24,16 @@ offset_left = -8.0
 offset_top = -8.0
 offset_right = 1288.0
 offset_bottom = 752.0
-color = Color(0.8776157, 0.8776158, 0.8776157, 1)
+color = Color(0.07450981, 0.007843138, 0.03137255, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=989719730]
+scroll_scale = Vector2(0.25, 0.25)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=238623228]
+position = Vector2(120, 120)
+texture = ExtResource("4_o6xl0")
 
 [node name="Foreground" type="CanvasLayer" parent="." unique_id=958127724]
 unique_name_in_owner = true
@@ -589,6 +599,9 @@ offset_right = 161.0
 offset_bottom = 218.0
 theme_override_font_sizes/font_size = 24
 text = "40s Left"
+
+[node name="player_camera" type="Camera2D" parent="." unique_id=483469165]
+unique_name_in_owner = true
 
 [connection signal="pressed" from="Foreground/foreground_pause" to="Player" method="_on_foreground_pause_pressed"]
 [connection signal="pressed" from="game_over_canvas/restart_game_over_button" to="Player" method="_on_restart_game_over_button_pressed"]
