@@ -28,7 +28,7 @@ This project is on the open web, not a closed garden so feel free to contribute,
 
 ## Clone it
 ```bash
-git clone [https://github.com/phantom-ascii/DeadStop.git](https://github.com/phantom-ascii/DeadStop.git)
+git clone https://github.com/phantom-ascii/DeadStop.git
 cd DeadStop
 ```
 then open the .project folder in godot 4 to run it.
