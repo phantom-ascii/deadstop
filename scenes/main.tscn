@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://2w8ubotcwm1x" path="res://assets/sprites/nebula.png" id="6_85g3d"]
 [ext_resource type="Theme" uid="uid://d2s67s2oceke8" path="res://assets/sprites/ui/deadstop_theme.tres" id="8_tipki"]
 [ext_resource type="Script" uid="uid://c23salcrk2rrd" path="res://scripts/fake_player.gd" id="9_choun"]
+[ext_resource type="Texture2D" uid="uid://lo1e77337j7j" path="res://assets/sprites/broken_player.png" id="10_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://d3xk88bab3wjj" path="res://assets/sprites/player.png" id="10_ya4ey"]
 [ext_resource type="Script" uid="uid://dycattiuhgmdu" path="res://scripts/offscreen_indicators.gd" id="11_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://ceppqxx6crqba" path="res://assets/audio/insuffiecientmoney.wav" id="12_0ld40"]
@@ -142,6 +143,11 @@ unique_name_in_owner = true
 layer = 10
 visible = false
 
+[node name="Sprite2D" type="Sprite2D" parent="game_over_canvas" unique_id=233924610]
+position = Vector2(672, 196)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_a8y0u")
+
 [node name="Control" type="Control" parent="game_over_canvas" unique_id=1637036791]
 layout_mode = 3
 anchors_preset = 0
@@ -257,9 +263,9 @@ text = "Total Kills: 0"
 
 [node name="Label2" type="Label" parent="main_menu/Control" unique_id=1829722603]
 layout_mode = 0
-offset_left = 248.0
+offset_left = 224.0
 offset_top = 691.0
-offset_right = 505.0
+offset_right = 496.0
 offset_bottom = 714.0
 theme_override_colors/font_color = Color(0.17, 0.17, 0.17, 0.32941177)
 text = "A game made by @phantom-ascii"
